@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make ICI – Stratégie ADS Franchise Dijon</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5E642;
+    --black: #0D0D0D;
+    --purple: #5B3FA6;
+    --white: #FAFAFA;
+    --gray: #1E1E1E;
+    --gray-light: #2C2C2C;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #222;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(91,63,166,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gray-light);
+    border: 1px solid #333;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); animation: pulse 1.5s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.0;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--yellow);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #aaa;
+    max-width: 560px;
+    margin-bottom: 60px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .logo-badge {
+    position: absolute;
+    top: 48px; right: 80px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 12px 20px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION BASE */
+  .section {
+    padding: 80px 80px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: normal; color: var(--yellow); }
+
+  /* PROFILS GRID */
+  .profils-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .profil-card {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .profil-card:hover { border-color: var(--yellow); }
+
+  .profil-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--yellow);
+  }
+
+  .profil-card.purple::after { background: var(--purple); }
+
+  .profil-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .profil-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .profil-desc {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .profil-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: #2a2a2a;
+    border: 1px solid #333;
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    color: #ccc;
+  }
+
+  .tag.yellow { background: rgba(245,230,66,0.1); border-color: var(--yellow); color: var(--yellow); }
+  .tag.purple { background: rgba(91,63,166,0.15); border-color: var(--purple); color: #b39dff; }
+
+  /* AUDIENCES */
+  .audiences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .audience-card {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    padding: 28px;
+    transition: all 0.2s;
+  }
+
+  .audience-card:hover {
+    border-color: #444;
+    transform: translateY(-2px);
+  }
+
+  .audience-card .channel {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    width: fit-content;
+  }
+
+  .channel.linkedin { background: rgba(10,102,194,0.2); color: #5b9bd5; }
+  .channel.meta { background: rgba(24,119,242,0.15); color: #74a9f5; }
+  .channel.both { background: rgba(91,63,166,0.2); color: #b39dff; }
+
+  .audience-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .audience-card p {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 16px;
+  }
+
+  .audience-vol {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--yellow);
+  }
+
+  .audience-vol span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    display: block;
+  }
+
+  .otb-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #e8a000;
+    background: rgba(232,160,0,0.1);
+    border: 1px solid rgba(232,160,0,0.25);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-top: 8px;
+  }
+
+  /* CHANNEL SECTIONS */
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .channel-block {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .channel-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .channel-sub {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .detail-row:last-child { border-bottom: none; }
+
+  .detail-row .key {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    width: 140px;
+  }
+
+  .detail-row .val {
+    font-size: 14px;
+    color: #ddd;
+    text-align: right;
+  }
+
+  .cpl-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--yellow);
+  }
+
+  /* CONTENUS */
+  .contenus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .contenu-card {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    padding: 32px;
+    position: relative;
+  }
+
+  .contenu-type {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .contenu-type .icon {
+    width: 44px; height: 44px;
+    background: #2a2a2a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    border-radius: 8px;
+  }
+
+  .contenu-type .name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .contenu-type .ch {
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .contenu-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 14px;
+    color: #ccc;
+  }
+
+  .contenu-item:last-child { border-bottom: none; }
+
+  .contenu-item strong {
+    display: block;
+    color: var(--white);
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  /* BUDGET TABLE */
+  .budget-wrap {
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  thead th {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 18px 24px;
+    text-align: left;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #1e1e1e;
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--gray-light); }
+
+  tbody td {
+    padding: 16px 24px;
+    font-size: 14px;
+    color: #ccc;
+  }
+
+  tbody td:first-child { color: var(--white); font-weight: 500; }
+
+  tbody td:last-child {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--yellow);
+  }
+
+  .total-row td {
+    background: var(--gray);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white) !important;
+    padding: 20px 24px;
+    border-top: 2px solid var(--yellow);
+  }
+
+  .total-row td:last-child {
+    font-size: 22px;
+    color: var(--yellow) !important;
+  }
+
+  .note-row td {
+    font-size: 12px;
+    color: #666;
+    padding: 12px 24px;
+    background: #111;
+    border-top: none;
+  }
+
+  /* KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .kpi-card {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--purple);
+  }
+
+  .kpi-card .kpi-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .kpi-card .kpi-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--yellow), var(--purple));
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -36px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+  }
+
+  .tl-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .tl-item .tl-period {
+    font-size: 11px;
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .tl-item p {
+    font-size: 14px;
+    color: #999;
+  }
+
+  /* FOOTER */
+  .footer-section {
+    padding: 60px 80px;
+    background: #080808;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-section .brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .footer-section .cta {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+
+  .footer-section .cta:hover { opacity: 0.85; }
+
+  /* UTILS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .highlight-box {
+    background: rgba(245,230,66,0.06);
+    border: 1px solid rgba(245,230,66,0.2);
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+
+  .highlight-box p {
+    font-size: 14px;
+    color: #ccc;
+  }
+
+  .highlight-box strong { color: var(--yellow); }
+
+  @media (max-width: 900px) {
+    .hero, .section, .footer-section { padding: 48px 32px; }
+    .profils-grid, .channels-grid, .contenus-grid, .two-col { grid-template-columns: 1fr; }
+    .audiences-grid { grid-template-columns: 1fr 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="logo-badge">MAKE ICI</div>
+
+  <div class="hero-badge">
+    <span></span>
+    Stratégie digitale franchise · Dijon · 2025
+  </div>
+
+  <h1>Stratégie ADS<br><em>Développement Franchise</em></h1>
+  <p class="hero-sub">LinkedIn Ads & META Ads — Plan d'acquisition local pour les deux profils cibles, optimisé sur le bassin dijonnais.</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">2</div>
+      <div class="label">Canaux d'activation</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">~30K</div>
+      <div class="label">Audience totale estimée</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">15–25</div>
+      <div class="label">Leads / mois (obj. phase 1)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">4</div>
+      <div class="label">Franchisés / an objectif</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILS -->
+<section class="section">
+  <div class="section-label">Les cibles</div>
+  <h2 class="section-title">Deux profils, <em>deux approches</em></h2>
+
+  <div class="profils-grid">
+    <div class="profil-card">
+      <div class="profil-icon">🏭</div>
+      <h3>Le Multi-Franchisé "Investisseur de Territoire"</h3>
+      <p class="profil-desc">Entrepreneur prospère avec 3 à 10 unités commerciales. Cherche à diversifier son patrimoine avec un projet à fort impact local (RSE). Ne sera pas directeur opérationnel — il recrute.</p>
+      <div class="profil-tags">
+        <span class="tag yellow">Rentabilité</span>
+        <span class="tag yellow">Synergie locale</span>
+        <span class="tag yellow">Impact RSE</span>
+        <span class="tag">Canal principal : META</span>
+      </div>
+    </div>
+    <div class="profil-card purple">
+      <div class="profil-icon">🔧</div>
+      <h3>Le CEO de PME / ETI Industrielle</h3>
+      <p class="profil-desc">Dirigeant de 20 à 200 salariés (BTP, Agencement, Menuiserie, Métallerie). Sous pression RH. Cherche une solution de sourcing de talents ET une activité complémentaire rentable.</p>
+      <div class="profil-tags">
+        <span class="tag purple">Solution RH</span>
+        <span class="tag purple">Sécurisation prod.</span>
+        <span class="tag purple">Flexibilité bilan</span>
+        <span class="tag">Canal principal : LinkedIn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="section">
+  <div class="section-label">Bassins d'audience</div>
+  <h2 class="section-title">Des audiences <em>élargies</em> & pensées hors-cadre</h2>
+  <p style="color:#999; max-width:680px; margin-bottom:48px;">Au-delà des cibles évidentes, des segments contre-intuitifs mais très pertinents pour Make ICI. Rayon géographique : Dijon + 50 km (Beaune, Chalon, Auxerre, Dole).</p>
+
+  <div class="audiences-grid">
+
+    <!-- LINKEDIN -->
+    <div class="audience-card">
+      <span class="channel linkedin">LinkedIn</span>
+      <h4>Dirigeants PME Industrielles</h4>
+      <p>CEO, DG, Gérant — BTP, Menuiserie, Agencement, Métallurgie (10–200 salariés)</p>
+      <div class="audience-vol">3 000 – 5 000<span>profils LinkedIn estimés</span></div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel linkedin">LinkedIn</span>
+      <h4>DRH & Responsables Formation</h4>
+      <p>PME cherchant à externaliser leur formation ou sourcer des profils qualifiés artisans. Pain point RH direct.</p>
+      <div class="audience-vol">1 500 – 2 500<span>profils LinkedIn estimés</span></div>
+      <div class="otb-label">💡 Hors-cadre</div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel linkedin">LinkedIn</span>
+      <h4>Experts-comptables & Conseils</h4>
+      <p>Prescripteurs clés pour leurs clients chefs d'entreprise en quête de diversification patrimoniale.</p>
+      <div class="audience-vol">800 – 1 200<span>profils LinkedIn estimés</span></div>
+      <div class="otb-label">💡 Prescripteurs</div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel meta">META</span>
+      <h4>Franchisés & Multi-gérants actifs</h4>
+      <p>Propriétaires de points de vente (retail, services), membres de groupes franchisés Facebook, centres commerciaux BFC.</p>
+      <div class="audience-vol">8 000 – 15 000<span>audience META estimée</span></div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel meta">META</span>
+      <h4>Investisseurs immobiliers locaux</h4>
+      <p>Profils ayant investi dans l'immo locatif, sensibles à la diversification. Font le parallèle avec une SCI "active".</p>
+      <div class="audience-vol">5 000 – 10 000<span>audience META estimée</span></div>
+      <div class="otb-label">💡 Hors-cadre</div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel meta">META</span>
+      <h4>Communauté Makers & DIY premium</h4>
+      <p>Passionnés de fabrication qui deviennent ambassadeurs naturels. Entrent par l'usage, convertissent en investissement.</p>
+      <div class="audience-vol">3 000 – 6 000<span>audience META estimée</span></div>
+      <div class="otb-label">💡 Hors-cadre</div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel both">LinkedIn + META</span>
+      <h4>Alumni Grandes Écoles locales</h4>
+      <p>Réseaux ESC Dijon, Arts & Métiers, IUT — profils 35-50 ans sensibles au projet de territoire et au modèle RSE.</p>
+      <div class="audience-vol">2 000 – 4 000<span>audience combinée estimée</span></div>
+      <div class="otb-label">💡 Hors-cadre</div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel both">LinkedIn + META</span>
+      <h4>Dirigeants secteur Agroalimentaire BFC</h4>
+      <p>Secteur très dense en BFC (Dijon = capitale agro). Problématique R&D externalisable, formation, équipement mutualisé.</p>
+      <div class="audience-vol">1 000 – 2 000<span>profils estimés</span></div>
+      <div class="otb-label">💡 Hors-cadre</div>
+    </div>
+
+    <div class="audience-card">
+      <span class="channel meta">META</span>
+      <h4>Retraités actifs & Séniors entrepreneurs</h4>
+      <p>55–65 ans ayant cédé leur activité et cherchant un projet porteur de sens + revenu complémentaire structuré.</p>
+      <div class="audience-vol">2 000 – 4 000<span>audience META estimée</span></div>
+      <div class="otb-label">💡 Hors-cadre</div>
+    </div>
+
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>Total audience adressable estimée (Dijon + 50 km) :</strong> ~25 000 à 50 000 profils cumulés sur les deux plateformes. Un volume suffisant pour travailler en ultra-local avec une forte répétition et une mémorisation rapide du concept.</p>
+  </div>
+</section>
+
+<!-- STRATEGIE PAR CANAL -->
+<section class="section">
+  <div class="section-label">Stratégie canal</div>
+  <h2 class="section-title">LinkedIn vs META — <em>deux logiques</em> complémentaires</h2>
+
+  <div class="channels-grid">
+    <!-- LINKEDIN -->
+    <div class="channel-block">
+      <h3>🔵 LinkedIn Ads</h3>
+      <p class="channel-sub">Ciblage précis par poste, secteur et taille d'entreprise. Idéal pour le CEO PME/ETI.</p>
+
+      <div class="detail-row">
+        <span class="key">Ciblage</span>
+        <span class="val">CEO, DG, Gérant — BTP, Menuiserie, Agencement, Métallurgie — 10 à 200 salariés</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Format #1</span>
+        <span class="val">Lead Gen Form natif — zéro friction, collecte directement dans LinkedIn</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Format #2</span>
+        <span class="val">Sponsored Content (Carrousel + vidéo 30s) avec angle ROI/RH</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Format #3</span>
+        <span class="val">Message Ads (InMail) pour retargeting des profils engagés</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Angle créa</span>
+        <span class="val">"Recrutez vos futurs talents ET développez une activité rentable"</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Budget média</span>
+        <span class="val">1 000 – 1 500 €/mois</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">CPL estimé</span>
+        <span class="val"><span class="cpl-badge">100–150 €</span></span>
+      </div>
+    </div>
+
+    <!-- META -->
+    <div class="channel-block">
+      <h3>🟦 META Ads</h3>
+      <p class="channel-sub">Volume + ciblage comportemental. Idéal pour le Multi-Franchisé et les audiences hors-cadre.</p>
+
+      <div class="detail-row">
+        <span class="key">Ciblage</span>
+        <span class="val">Intérêts franchise, RSE, investissement, immobilier + lookalike base CRM Make ICI</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Format #1</span>
+        <span class="val">Vidéo courte 15–30s (accroche RSE / impact territoire) → Landing page locale</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Format #2</span>
+        <span class="val">Lead Ads natif Facebook — formulaire simplifié avec question de qualification</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Format #3</span>
+        <span class="val">Carrousel "Avant/Après" manufacture — le lieu, les artisans, l'impact</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Angle créa</span>
+        <span class="val">"Devenez bâtisseur de territoire. Un projet RSE qui rapporte."</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Budget média</span>
+        <span class="val">800 – 1 200 €/mois</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">CPL estimé</span>
+        <span class="val"><span class="cpl-badge">~30 €</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENUS OPTIMAUX -->
+<section class="section">
+  <div class="section-label">Contenus recommandés</div>
+  <h2 class="section-title">Les formats <em>qui convertissent</em></h2>
+
+  <div class="contenus-grid">
+
+    <!-- VIDEO IMMERSIVE -->
+    <div class="contenu-card">
+      <div class="contenu-type">
+        <div class="icon">🎬</div>
+        <div>
+          <div class="name">Vidéo immersive — Manufacture</div>
+          <div class="ch">LinkedIn + META · 30–60 secondes</div>
+        </div>
+      </div>
+      <div class="contenu-item">
+        <strong>Concept</strong>
+        Visite en caméra embarquée d'une manufacture existante. Sons d'atelier, mains qui travaillent, machines en action. Zéro commentaire pendant 10s. Puis voix off sobre : "Et si c'était votre investissement ?"
+      </div>
+      <div class="contenu-item">
+        <strong>Pourquoi ça marche</strong>
+        Le concept Make ICI est abstrait pour la cible. Le montrer en situation est le meilleur vecteur de compréhension et de désir.
+      </div>
+      <div class="contenu-item">
+        <strong>Format technique</strong>
+        16:9 pour LinkedIn · 9:16 pour META Stories/Reels · sous-titres obligatoires
+      </div>
+    </div>
+
+    <!-- VIDEO TESTIMONIAL -->
+    <div class="contenu-card">
+      <div class="contenu-type">
+        <div class="icon">🎤</div>
+        <div>
+          <div class="name">Vidéo Témoignage Franchisé/Franchisant</div>
+          <div class="ch">LinkedIn + META · 60–90 secondes</div>
+        </div>
+      </div>
+      <div class="contenu-item">
+        <strong>Concept</strong>
+        Un franchisé ou futur franchisé répond à 3 questions directes : "Pourquoi ce projet ?", "En quoi ça résout un problème réel ?", "Qu'est-ce que vous n'aviez pas anticipé de positif ?"
+      </div>
+      <div class="contenu-item">
+        <strong>Pourquoi ça marche</strong>
+        Preuve sociale maximale. La cible (dirigeant) fait confiance à un pair. Réduit le sentiment de risque perçu.
+      </div>
+      <div class="contenu-item">
+        <strong>Variantes</strong>
+        1 version CEO PME (angle RH) · 1 version investisseur (angle RSE/rentabilité)
+      </div>
+    </div>
+
+    <!-- STATIC CHIFFRES -->
+    <div class="contenu-card">
+      <div class="contenu-type">
+        <div class="icon">📊</div>
+        <div>
+          <div class="name">Static "Les chiffres qui parlent"</div>
+          <div class="ch">LinkedIn prioritaire · Format carré + paysage</div>
+        </div>
+      </div>
+      <div class="contenu-item">
+        <strong>Concept</strong>
+        Visuel épuré avec 2–3 métriques clés : X artisans accueillis, X machines disponibles, X% de taux d'occupation moyen, modèle économique en 3 lignes.
+      </div>
+      <div class="contenu-item">
+        <strong>Pourquoi ça marche</strong>
+        Le dirigeant est analytique. Il veut des preuves avant de s'engager. Ce format filtre naturellement les profils sérieux.
+      </div>
+      <div class="contenu-item">
+        <strong>CTA recommandé</strong>
+        "Télécharger le dossier financier" ou "Voir le modèle économique"
+      </div>
+    </div>
+
+    <!-- STATIC RSE/TERRITOIRE -->
+    <div class="contenu-card">
+      <div class="contenu-type">
+        <div class="icon">🏙️</div>
+        <div>
+          <div class="name">Static "Bâtisseur de territoire"</div>
+          <div class="ch">META prioritaire · Format 4:5 + Stories</div>
+        </div>
+      </div>
+      <div class="contenu-item">
+        <strong>Concept</strong>
+        Visuel fort avec photo de la ville (Dijon) en fond, silhouette d'artisans. Texte : "Dijon a besoin de ses artisans. Aidez-les à exister." Angle émotionnel + ancrage local.
+      </div>
+      <div class="contenu-item">
+        <strong>Pourquoi ça marche</strong>
+        Le Multi-Franchisé veut un projet qui "fait sens" localement. Ce visuel active la corde identitaire avant la corde financière.
+      </div>
+      <div class="contenu-item">
+        <strong>Variante test</strong>
+        Version "avant/après quartier" pour montrer l'impact concret d'une manufacture sur un tissu urbain.
+      </div>
+    </div>
+
+    <!-- VIDEO SHORTS -->
+    <div class="contenu-card">
+      <div class="contenu-type">
+        <div class="icon">⚡</div>
+        <div>
+          <div class="name">Shorts "Idée reçue" — Format éducatif</div>
+          <div class="ch">META Reels + LinkedIn · 15–30 secondes</div>
+        </div>
+      </div>
+      <div class="contenu-item">
+        <strong>Concept</strong>
+        Série de vidéos qui déconstruisent les freins : "Non, une manufacture collaborative ce n'est pas un FabLab." / "Non, vous n'avez pas besoin d'être artisan pour investir." Format texte animé + voix.
+      </div>
+      <div class="contenu-item">
+        <strong>Pourquoi ça marche</strong>
+        Le concept est peu connu. L'éducation du marché est une étape nécessaire. Ce format est natif des plateformes et favorisé algorithmiquement.
+      </div>
+    </div>
+
+    <!-- CARROUSEL -->
+    <div class="contenu-card">
+      <div class="contenu-type">
+        <div class="icon">🃏</div>
+        <div>
+          <div class="name">Carrousel "Comment ça marche ?"</div>
+          <div class="ch">LinkedIn + META · 5–7 slides</div>
+        </div>
+      </div>
+      <div class="contenu-item">
+        <strong>Concept</strong>
+        Slide 1 : accroche problème. Slides 2–5 : le concept en 4 étapes simples. Slide 6 : les chiffres. Slide 7 : CTA clair.
+      </div>
+      <div class="contenu-item">
+        <strong>Pourquoi ça marche</strong>
+        Le carrousel génère du temps de lecture (signal qualité pour l'algo) et permet de pédagogiser le modèle économique sans surcharger un seul visuel.
+      </div>
+      <div class="contenu-item">
+        <strong>Swipe hook</strong>
+        "Swipe pour comprendre pourquoi des CEOs investissent dedans →"
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="section">
+  <div class="section-label">Investissement</div>
+  <h2 class="section-title">Budget & <em>frais de gestion</em></h2>
+
+  <div class="budget-wrap" style="margin-bottom:32px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Poste</th>
+          <th>Type</th>
+          <th>Détail</th>
+          <th>Montant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Setup LinkedIn Ads</td>
+          <td>One-shot</td>
+          <td>Paramétrage compte, audiences, campagnes, créas</td>
+          <td>300 €</td>
+        </tr>
+        <tr>
+          <td>Setup META Ads</td>
+          <td>One-shot</td>
+          <td>Paramétrage Business Manager, pixel, audiences, campagnes</td>
+          <td>300 €</td>
+        </tr>
+        <tr>
+          <td>Tracking & mesure</td>
+          <td>One-shot</td>
+          <td>Mise en place tracking web + server-side (conversion API)</td>
+          <td>100 €</td>
+        </tr>
+        <tr>
+          <td>Intégration CRM</td>
+          <td>One-shot</td>
+          <td>Injection leads + configuration Pipedrive (pipelines, champs, notifs)</td>
+          <td>100 €</td>
+        </tr>
+        <tr>
+          <td style="border-top:1px solid #333">Gestion mensuelle</td>
+          <td>Récurrent</td>
+          <td>Pilotage, optimisations, reporting, A/B tests — tous canaux confondus</td>
+          <td>500 €/mois</td>
+        </tr>
+        <tr>
+          <td>Hébergement server-side</td>
+          <td>Récurrent</td>
+          <td>Google Cloud Console — tracking server-side haute fiabilité</td>
+          <td>30 €/mois</td>
+        </tr>
+        <tr>
+          <td>Budget média LinkedIn</td>
+          <td>Récurrent</td>
+          <td>Campagnes actives (ajustable selon résultats)</td>
+          <td>1 000 – 1 500 €/mois</td>
+        </tr>
+        <tr>
+          <td>Budget média META</td>
+          <td>Récurrent</td>
+          <td>Campagnes actives (ajustable selon résultats)</td>
+          <td>800 – 1 200 €/mois</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="3">💰 Total lancement (setup + mois 1)</td>
+          <td>~3 130 – 4 030 €</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="3">📆 Total mensuel récurrent (à partir de M2)</td>
+          <td>~2 330 – 3 230 €/mois</td>
+        </tr>
+        <tr class="note-row">
+          <td colspan="4">* Hors création de contenus vidéo/visuels (à prévoir selon ressources internes Make ICI ou prestataire dédié). Le budget média est indicatif et ajustable au fil des résultats.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section class="section">
+  <div class="section-label">Objectifs & pilotage</div>
+  <h2 class="section-title">Les <em>KPIs</em> à suivre</h2>
+
+  <div class="kpi-grid" style="margin-bottom:48px;">
+    <div class="kpi-card">
+      <div class="kpi-num">15–25</div>
+      <div class="kpi-label">Leads générés / mois (objectif M3)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">~30 €</div>
+      <div class="kpi-label">CPL META (ultra-local)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">100–150 €</div>
+      <div class="kpi-label">CPL LinkedIn</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">> 25%</div>
+      <div class="kpi-label">Taux de transformation lead → RDV (à affiner au fil des retours)</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-size:20px; font-weight:700; margin-bottom:20px;">Métriques primaires</h3>
+      <div class="detail-row">
+        <span class="key">LinkedIn</span>
+        <span class="val">CPL, taux de complétion du Lead Gen Form, taux de RDV depuis les leads</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">META</span>
+        <span class="val">CPL, taux de qualification post-formulaire, coût par RDV qualifié</span>
+      </div>
+      <div class="detail-row">
+        <span class="key">Global</span>
+        <span class="val">Coût par franchisé signé (CAC final), ROAS sur 12 mois</span>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-size:20px; font-weight:700; margin-bottom:20px;">Plan de lancement</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-period">Semaine 1–2</div>
+          <h4>Setup & tracking</h4>
+          <p>Paramétrage des comptes, pixel, server-side, Pipedrive. Création des audiences et des first-batch créas.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Semaine 3–4</div>
+          <h4>Lancement campagnes</h4>
+          <p>Phase d'apprentissage algorithmique. Objectif : collecter 50+ leads pour alimenter les lookalike META.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Mois 2</div>
+          <h4>Optimisation & A/B</h4>
+          <p>Tests de créas, angles de messages, ajustements des audiences. Premières conclusions sur le CPL réel et début de la qualification des leads au fil des retours commerciaux.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Mois 3+</div>
+          <h4>Scale & duplication Reims</h4>
+          <p>Amplification des combinaisons gagnantes. Duplication du plan sur Reims avec les enseignements Dijon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-REQUIS -->
+<section class="section">
+  <div class="section-label">Prérequis</div>
+  <h2 class="section-title">Ce dont on a besoin <em>avant de lancer</em></h2>
+
+  <div class="audiences-grid" style="grid-template-columns: repeat(3,1fr);">
+    <div class="audience-card">
+      <h4>🌐 Landing page locale Dijon</h4>
+      <p>Une page dédiée (ou section) avec : photos de la manufacture, chiffres clés locaux, formulaire court (Prénom, Email, Téléphone, Secteur d'activité).</p>
+    </div>
+    <div class="audience-card">
+      <h4>📞 Process de rappel des leads</h4>
+      <p>Définir qui rappelle, dans quel délai (idéal : < 24h). Un lead non rappelé rapidement est un lead perdu. Pipedrive permettra d'automatiser les notifications.</p>
+    </div>
+    <div class="audience-card">
+      <h4>🎥 Ressources créatives</h4>
+      <p>Accès à des photos/vidéos de la manufacture existante. Idéalement 1 témoin franchisé ou franchisant disponible pour un tournage court (30 min suffisent).</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-section">
+  <div class="brand">
+    Stratégie préparée par votre partenaire ADS<br>
+    <span style="color:#333; font-size:11px;">Document confidentiel · 2025</span>
+  </div>
+  <div style="text-align:right;">
+    <div style="font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--yellow); margin-bottom:4px;">Prêt à lancer ?</div>
+    <div style="color:#666; font-size:13px;">Retour sous 48h pour affiner le plan ou démarrer le setup.</div>
+  </div>
+</div>
+
+</body>
+</html>
